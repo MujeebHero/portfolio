@@ -493,3 +493,118 @@
     display: none;
   }
 }
+
+.new-year-dialog {
+  width: min(520px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100% - 32px);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(128, 217, 222, .34);
+  border-radius: 22px;
+  background: #0b1a36;
+  color: #fff;
+  box-shadow: 0 28px 100px rgba(0, 0, 0, .48);
+}
+
+.new-year-dialog[data-enabled="false"] {
+  display: none;
+}
+
+.new-year-dialog::backdrop {
+  background: rgba(3, 10, 24, .78);
+  backdrop-filter: blur(8px);
+}
+
+.new-year-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 34px 36px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% -12%, rgba(57, 121, 246, .32), transparent 62%),
+    linear-gradient(145deg, #10264b, #09162f 78%);
+  text-align: center;
+}
+
+.new-year-card::before {
+  position: absolute;
+  top: -114px;
+  right: -92px;
+  width: 230px;
+  height: 230px;
+  border: 1px solid rgba(128, 217, 222, .12);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.new-year-close {
+  position: absolute;
+  top: 13px;
+  right: 14px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .07);
+  color: #dce7f5;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.new-year-year {
+  padding: 7px 12px;
+  border: 1px solid rgba(128, 217, 222, .28);
+  border-radius: 999px;
+  background: rgba(128, 217, 222, .09);
+  color: var(--cyan);
+  font-size: .7rem;
+  font-weight: 750;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.new-year-bismillah {
+  margin: 25px 0 8px;
+  color: var(--cyan);
+  font-size: .95rem;
+  line-height: 1.8;
+}
+
+.new-year-title {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.2rem, 8vw, 3rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.new-year-subtitle {
+  margin: 7px 0 12px;
+  color: var(--cyan);
+  font-size: 1.16rem;
+  font-weight: 750;
+}
+
+.new-year-message {
+  max-width: 360px;
+  margin: 0;
+  color: #bdcbe0;
+  font-size: .88rem;
+  line-height: 1.7;
+}
+
+.new-year-dismiss {
+  margin-top: 25px;
+}
+
+@media (max-width: 480px) {
+  .new-year-card {
+    padding: 46px 22px 28px;
+  }
+}

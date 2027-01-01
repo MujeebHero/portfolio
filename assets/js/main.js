@@ -37,6 +37,35 @@ if (downloadRequestForm && releaseDownload) {
 const year = document.querySelector('#year');
 if (year) year.textContent = String(new Date().getFullYear());
 
+const newYearDialog = document.querySelector('#new-year-dialog');
+if (newYearDialog && newYearDialog.dataset.enabled !== 'false') {
+  if (typeof newYearDialog.showModal === 'function') {
+    newYearDialog.showModal();
+  } else {
+    newYearDialog.setAttribute('open', '');
+  }
+
+  newYearDialog.querySelectorAll('[data-close-new-year]').forEach((button) => {
+    button.addEventListener('click', () => {
+      if (typeof newYearDialog.close === 'function') {
+        newYearDialog.close();
+      } else {
+        newYearDialog.removeAttribute('open');
+      }
+    });
+  });
+
+  newYearDialog.addEventListener('click', (event) => {
+    if (event.target === newYearDialog) {
+      if (typeof newYearDialog.close === 'function') {
+        newYearDialog.close();
+      } else {
+        newYearDialog.removeAttribute('open');
+      }
+    }
+  });
+}
+
 const imageViewer = document.querySelector('#image-viewer');
 const imageViewerImage = document.querySelector('#image-viewer-image');
 const imageViewerTitle = document.querySelector('#image-viewer-title');

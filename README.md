@@ -29,3 +29,5 @@ Video cards currently use neutral titles. Replace those titles with accurate sub
 ## Updating the portfolio
 
 Edit the About and Services sections and project cards in `index.html`; edit project descriptions in the matching page under `projects/`. To add a carousel image, add a `.project-gallery-thumb` button to that project's gallery with its image URL in `data-src`, a description in `data-alt`, and a caption in `data-caption`. Project gallery images open in a full-screen viewer when clicked. Keep project images in `assets/info-pictures/`. Add a software walkthrough by placing an MP4 in `assets/info-videos/` and adding a `<video controls preload="metadata" playsinline>` element with a descriptive title. Add a software release in `downloads/` and update the download link.
+
+The New Year greeting popup is near the end of `index.html`. Change its text there, or set `data-enabled="false"` on `#new-year-dialog` to disable it.
